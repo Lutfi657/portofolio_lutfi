@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Lutfi | Developer Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:#020617;color:#f8fafc;overflow-x:hidden
+}
+.hero{
+  background:radial-gradient(circle at 20% 20%,#1d4ed8,#172554 48%,#020617 100%);
+}
+.glass{
+  background:rgba(15,23,42,.75);
+  border:1px solid rgba(96,165,250,.2);
+  backdrop-filter:blur(14px);
+}
+.dot-bg{
+  background-image:radial-gradient(rgba(59,130,246,.2) 1px,transparent 1px);
+  background-size:25px 25px;
+}
+.glow{
+  box-shadow:0 0 25px rgba(37,99,235,.18);
+}
+.gradient-text{
+  background:linear-gradient(90deg,#60a5fa,#22d3ee);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.section-title{font-size:clamp(2rem,5vw,3rem);font-weight:800}
+.section{padding:100px 0;scroll-margin-top:65px}
+.reveal{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+.skill-bar{
+  height:8px;background:#1e293b;border-radius:20px;overflow:hidden
+}
+.skill-progress{
+  height:100%;border-radius:20px;
+  background:linear-gradient(90deg,#2563eb,#22d3ee)
+}
+.project-card{transition:.3s}
+.project-card:hover{
+  transform:translateY(-8px);
+  border-color:#3b82f6;
+  box-shadow:0 15px 40px rgba(37,99,235,.13)
+}
+@keyframes float{
+  50%{transform:translateY(-14px)}
+}
+.float{animation:float 5s ease-in-out infinite}
+.nav-link.active{color:#60a5fa}
+#back-top{opacity:0;pointer-events:none;transition:.3s}
+#back-top.visible{opacity:1;pointer-events:auto}
+input,textarea,select{color:white}
+input:focus,textarea:focus,select:focus{outline:2px solid #2563eb}
+</style>
+</head>
+
+<body class="antialiased">
+
+<!-- NAVBAR -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/85 backdrop-blur-xl border-b border-blue-500/20">
+<div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+
+<a href="#beranda" class="font-extrabold text-xl">
+<span class="inline-flex items-center justify-center bg-blue-600 rounded-lg w-9 h-9 mr-2">AL</span>
+Ahmad<span class="text-blue-400">Lutfi</span>
+</a>
+
+<nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+<a href="#beranda" class="nav-link hover:text-blue-400">Beranda</a>
+<a href="#tentang" class="nav-link hover:text-blue-400">Tentang</a>
+<a href="#keahlian" class="nav-link hover:text-blue-400">Keahlian</a>
+<a href="#pengalaman" class="nav-link hover:text-blue-400">Pengalaman</a>
+<a href="#portofolio" class="nav-link hover:text-blue-400">Portofolio</a>
+<a href="#kontak" class="nav-link hover:text-blue-400">Kontak</a>
+</nav>
+
+<button id="menu-btn" class="md:hidden text-2xl text-white" aria-label="Buka menu">☰</button>
+</div>
+
+<nav id="mobile-menu" class="hidden md:hidden bg-slate-950 border-t border-slate-800 px-6 py-4">
+<div class="flex flex-col gap-4 text-sm text-slate-300">
+<a href="#beranda">Beranda</a>
+<a href="#tentang">Tentang Saya</a>
+<a href="#keahlian">Keahlian</a>
+<a href="#pengalaman">Pengalaman</a>
+<a href="#portofolio">Portofolio</a>
+<a href="#kontak">Kontak</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<!-- BERANDA -->
+<section id="beranda" class="hero min-h-screen flex items-center pt-24 pb-20 relative overflow-hidden">
+<div class="absolute inset-0 opacity-30 pointer-events-none"
+style="background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:42px 42px"></div>
+
+<div class="absolute -top-20 -left-20 w-80 h-80 bg-blue-500/30 blur-3xl rounded-full"></div>
+<div class="absolute bottom-0 right-0 w-80 h-80 bg-cyan-500/20 blur-3xl rounded-full"></div>
+
+<div class="max-w-6xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-14 items-center">
+
+<div class="reveal">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-950 border border-blue-400/30 text-blue-200 text-xs mb-6">
+<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+WEB DEVELOPER & GAME CREATOR
+</div>
+
+<div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-6">
+<div class="p-1 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 shrink-0 glow">
+<img src="Pay.jpeg"
+onerror="this.onerror=null;this.src='WhatsApp Image 2026-11-27 at 10.34.32.jpeg'"
+alt="Foto Ahmad Lutfi"
+class="w-28 h-28 rounded-full object-cover border-4 border-slate-950">
+</div>
+<div class="text-center sm:text-left">
+<h1 class="text-4xl sm:text-6xl font-extrabold text-white">Ahmad Lutfi</h1>
+<p class="text-blue-200 mt-2 font-semibold">Web Developer & Game Creator</p>
+<p class="text-slate-300 text-sm mt-1">Pelajar • Usia 17 tahun</p>
+</div>
+</div>
+
+<p class="text-blue-100/80 leading-relaxed max-w-xl">
+Halo! Saya Ahmad Lutfi. Saya memiliki ketertarikan dalam dunia teknologi, pembuatan website, dan pengembangan game. Saya senang belajar hal baru serta mengubah ide kreatif menjadi sebuah karya digital.
+</p>
+
+<div class="flex flex-wrap gap-4 mt-8">
+<a href="#portofolio" class="px-6 py-3 rounded-xl bg-white text-blue-950 font-bold hover:bg-blue-100 transition">
+Lihat Portofolio →
+</a>
+<a href="#kontak" class="px-6 py-3 rounded-xl border border-blue-300/40 bg-blue-900/40 font-semibold hover:bg-blue-800 transition">
+Hubungi Saya
+</a>
+</div>
+
+<div class="grid grid-cols-3 gap-5 mt-10 pt-7 border-t border-blue-300/20 max-w-md">
+<div><p class="text-2xl font-extrabold">1+</p><p class="text-xs text-blue-200">Proyek Web</p></div>
+<div><p class="text-2xl font-extrabold">2+</p><p class="text-xs text-blue-200">Proyek Game</p></div>
+<div><p class="text-2xl font-extrabold gradient-text">100%</p><p class="text-xs text-blue-200">Kreativitas</p></div>
+</div>
+</div>
+
+<div class="reveal relative">
+<div class="glass rounded-3xl p-7 shadow-2xl glow">
+<div class="flex gap-2 pb-5 border-b border-blue-400/20">
+<span class="w-3 h-3 bg-red-500 rounded-full"></span>
+<span class="w-3 h-3 bg-yellow-400 rounded-full"></span>
+<span class="w-3 h-3 bg-green-400 rounded-full"></span>
+<span class="text-xs text-blue-300 ml-2 font-mono">profil-lutfi.js</span>
+</div>
+
+<div class="font-mono text-sm leading-8 mt-5">
+<p class="text-cyan-400">const <span class="text-white">developer</span> = {</p>
+<p class="pl-5">nama: <span class="text-amber-300">"Ahmad Lutfi"</span>,</p>
+<p class="pl-5">usia: <span class="text-green-300">17</span>,</p>
+<p class="pl-5">profesi: <span class="text-amber-300">"Pelajar"</span>,</p>
+<p class="pl-5">minat: <span class="text-amber-300">"Web Development"</span>,</p>
+<p class="pl-5">hobi: <span class="text-amber-300">"Bermain Game"</span>,</p>
+<p class="pl-5">tools: [</p>
+<p class="pl-10 text-cyan-300">"HTML", "CSS", "JavaScript",</p>
+<p class="pl-10 text-cyan-300">"Scratch"</p>
+<p class="pl-5">]</p>
+<p class="text-cyan-400">};</p>
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-6">
+<div class="bg-blue-950/80 border border-blue-500/20 p-4 rounded-xl">
+<p class="text-xs text-blue-300">Web Development</p>
+<p class="text-lg font-bold mt-1">HTML • CSS</p>
+</div>
+<div class="bg-blue-950/80 border border-blue-500/20 p-4 rounded-xl">
+<p class="text-xs text-blue-300">Game Development</p>
+<p class="text-lg font-bold mt-1">Scratch</p>
+</div>
+</div>
+</div>
+
+<div class="float absolute -top-5 -right-4 bg-blue-600 p-4 rounded-xl shadow-xl text-sm font-bold">
+🌐 Web Creator
+</div>
+<div class="float absolute -bottom-5 -left-4 bg-slate-900 border border-blue-400/30 p-4 rounded-xl shadow-xl text-sm font-bold" style="animation-delay:1s">
+🎮 Game Creator
+</div>
+</div>
+</div>
+</section>
+
+<!-- TENTANG SAYA -->
+<section id="tentang" class="section bg-slate-950 dot-bg">
+<div class="max-w-6xl mx-auto px-6">
+<div class="text-center mb-14 reveal">
+<p class="text-blue-400 uppercase tracking-widest text-xs font-bold">About Me</p>
+<h2 class="section-title mt-3">Tentang <span class="gradient-text">Saya</span></h2>
+<p class="text-slate-400 mt-3">Kenali lebih dekat siapa saya dan apa yang saya kerjakan.</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-10 items-center">
+<div class="reveal">
+<div class="glass p-7 rounded-3xl glow">
+<h3 class="text-2xl font-bold mb-4">Halo, saya Ahmad Lutfi! 👋</h3>
+<p class="text-slate-300 leading-8 text-sm">
+Saya adalah seorang pelajar yang tertarik dengan teknologi dan dunia pemrograman. Saya mulai mengenal pembuatan website dan game karena ingin membuat sesuatu yang menarik dan bermanfaat.
+</p>
+<p class="text-slate-300 leading-8 text-sm mt-4">
+Saya senang mengeksplorasi ide baru, mempelajari bahasa pemrograman, memperbaiki kesalahan kode, dan mengembangkan kemampuan melalui proyek pribadi.
+</p>
+<a href="#portofolio" class="inline-block mt-6 text-blue-400 font-bold hover:text-cyan-300">Lihat karya saya →</a>
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-4 reveal">
+<div class="glass rounded-2xl p-6">
+<div class="text-3xl mb-3">👨‍💻</div>
+<p class="text-slate-400 text-xs">Nama</p>
+<p class="font-bold mt-1">Ahmad Lutfi</p>
+</div>
+<div class="glass rounded-2xl p-6">
+<div class="text-3xl mb-3">🎓</div>
+<p class="text-slate-400 text-xs">Status</p>
+<p class="font-bold mt-1">Pelajar</p>
+</div>
+<div class="glass rounded-2xl p-6">
+<div class="text-3xl mb-3">💻</div>
+<p class="text-slate-400 text-xs">Bidang</p>
+<p class="font-bold mt-1">Teknologi</p>
+</div>
+<div class="glass rounded-2xl p-6">
+<div class="text-3xl mb-3">🎮</div>
+<p class="text-slate-400 text-xs">Hobi</p>
+<p class="font-bold mt-1">Bermain Game</p>
+</div>
+<div class="col-span-2 glass rounded-2xl p-6">
+<div class="text-3xl mb-3">🚀</div>
+<p class="text-slate-400 text-xs">Tujuan</p>
+<p class="font-bold mt-1">Menjadi Developer yang Kreatif dan Terampil</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- KEAHLIAN -->
+<section id="keahlian" class="section bg-slate-900/50">
+<div class="max-w-6xl mx-auto px-6">
+<div class="text-center mb-14 reveal">
+<p class="text-blue-400 uppercase tracking-widest text-xs font-bold">My Skills</p>
+<h2 class="section-title mt-3">Keahlian <span class="gradient-text">Saya</span></h2>
+<p class="text-slate-400 mt-3">Teknologi dan tools yang sedang saya pelajari.</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div class="glass rounded-2xl p-7 reveal">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg">🌐 HTML</h3>
+<span class="text-blue-400 text-sm">Dasar</span>
+</div>
+<div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+<p class="text-xs text-slate-400 mt-3">Membuat struktur dan konten halaman website.</p>
+</div>
+
+<div class="glass rounded-2xl p-7 reveal">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg">🎨 CSS</h3>
+<span class="text-blue-400 text-sm">Dasar</span>
+</div>
+<div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div>
+<p class="text-xs text-slate-400 mt-3">Mengatur desain, warna, layout, dan animasi website.</p>
+</div>
+
+<div class="glass rounded-2xl p-7 reveal">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg">⚡ JavaScript</h3>
+<span class="text-blue-400 text-sm">Belajar</span>
+</div>
+<div class="skill-bar"><div class="skill-progress" style="width:45%"></div></div>
+<p class="text-xs text-slate-400 mt-3">Mempelajari interaksi dan fungsi pada website.</p>
+</div>
+
+<div class="glass rounded-2xl p-7 reveal">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg">🎮 Scratch</h3>
+<span class="text-blue-400 text-sm">Dasar</span>
+</div>
+<div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+<p class="text-xs text-slate-400 mt-3">Membuat game dengan sprite, animasi, dan audio.</p>
+</div>
+</div>
+
+<div class="mt-10 text-center reveal">
+<h3 class="font-bold mb-5">Tools yang Saya Gunakan</h3>
+<div class="flex flex-wrap justify-center gap-3">
+<span class="px-5 py-3 rounded-xl bg-slate-800 border border-slate-700">HTML5</span>
+<span class="px-5 py-3 rounded-xl bg-slate-800 border border-slate-700">CSS3</span>
+<span class="px-5 py-3 rounded-xl bg-slate-800 border border-slate-700">JavaScript</span>
+<span class="px-5 py-3 rounded-xl bg-slate-800 border border-slate-700">Tailwind CSS</span>
+<span class="px-5 py-3 rounded-xl bg-slate-800 border border-slate-700">Scratch</span>
+<span class="px-5 py-3 rounded-xl bg-slate-800 border border-slate-700">VS Code</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PENGALAMAN -->
+<section id="pengalaman" class="section bg-slate-950">
+<div class="max-w-5xl mx-auto px-6">
+<div class="text-center mb-14 reveal">
+<p class="text-blue-400 uppercase tracking-widest text-xs font-bold">My Journey</p>
+<h2 class="section-title mt-3">Perjalanan <span class="gradient-text">Saya</span></h2>
+<p class="text-slate-400 mt-3">Proses belajar dan mengembangkan kemampuan.</p>
+</div>
+
+<div class="max-w-3xl mx-auto">
+<div class="relative border-l-2 border-blue-500/40 ml-3 space-y-10">
+<div class="relative pl-8 reveal">
+<span class="absolute -left-[9px] top-1 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-950"></span>
+<p class="text-blue-400 text-xs font-bold">AWAL BELAJAR</p>
+<h3 class="text-xl font-bold mt-2">Mengenal Dunia Teknologi</h3>
+<p class="text-slate-400 text-sm mt-2 leading-relaxed">Mulai tertarik dengan komputer, teknologi, dan dunia digital.</p>
+</div>
+
+<div class="relative pl-8 reveal">
+<span class="absolute -left-[9px] top-1 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-950"></span>
+<p class="text-blue-400 text-xs font-bold">PROSES BELAJAR</p>
+<h3 class="text-xl font-bold mt-2">Belajar Membuat Game Scratch</h3>
+<p class="text-slate-400 text-sm mt-2 leading-relaxed">Mempelajari sprite, gerakan karakter, sistem skor, dan suara dalam game.</p>
+</div>
+
+<div class="relative pl-8 reveal">
+<span class="absolute -left-[9px] top-1 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-950"></span>
+<p class="text-blue-400 text-xs font-bold">PENGEMBANGAN</p>
+<h3 class="text-xl font-bold mt-2">Membuat Website Pribadi</h3>
+<p class="text-slate-400 text-sm mt-2 leading-relaxed">Mulai membuat website menggunakan HTML, CSS, dan JavaScript.</p>
+</div>
+
+<div class="relative pl-8 reveal">
+<span class="absolute -left-[9px] top-1 w-4 h-4 bg-cyan-400 rounded-full border-4 border-slate-950"></span>
+<p class="text-cyan-400 text-xs font-bold">SELANJUTNYA</p>
+<h3 class="text-xl font-bold mt-2">Terus Berkembang</h3>
+<p class="text-slate-400 text-sm mt-2 leading-relaxed">Meningkatkan kemampuan dan menciptakan proyek yang lebih menarik.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PORTOFOLIO -->
+<section id="portofolio" class="section bg-slate-900/50 dot-bg">
+<div class="max-w-6xl mx-auto px-6">
+
+<div class="text-center mb-12 reveal">
+<p class="text-blue-400 uppercase tracking-widest text-xs font-bold">My Projects</p>
+<h2 class="section-title mt-3">Portofolio <span class="gradient-text">Karya</span></h2>
+<p class="text-slate-400 mt-3">Beberapa proyek website dan game yang saya buat.</p>
+</div>
+
+<div class="flex flex-wrap justify-center gap-3 mb-8 reveal">
+<button onclick="filterPortfolio('all')" id="btn-all" class="filter-btn px-5 py-2.5 rounded-full bg-blue-600 text-white text-sm font-semibold">Semua Karya</button>
+<button onclick="filterPortfolio('web')" id="btn-web" class="filter-btn px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 text-sm font-semibold">🌐 Website</button>
+<button onclick="filterPortfolio('game')" id="btn-game" class="filter-btn px-5 py-2.5 rounded-full bg-slate-800 text-slate-300 text-sm font-semibold">🎮 Game</button>
+</div>
+
+<div class="text-center mb-8 reveal">
+<button onclick="openUploadModal()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold transition shadow-lg shadow-blue-600/20">
++ Tambahkan Proyek
+</button>
+</div>
+
+<div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+<p class="text-center text-xs text-slate-500 mt-8">
+Karya yang diunggah akan tersimpan di browser ini.
+</p>
+</div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="section bg-slate-950">
+<div class="max-w-5xl mx-auto px-6">
+<div class="text-center mb-12 reveal">
+<p class="text-blue-400 uppercase tracking-widest text-xs font-bold">Contact Me</p>
+<h2 class="section-title mt-3">Hubungi <span class="gradient-text">Saya</span></h2>
+<p class="text-slate-400 mt-3">Silakan hubungi saya melalui media berikut.</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-8">
+<div class="glass rounded-3xl p-8 reveal">
+<h3 class="text-2xl font-bold mb-6">Informasi Kontak</h3>
+
+<a id="contact-whatsapp" href="https://wa.me/62" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-slate-800/70 mb-4 hover:bg-blue-950 transition">
+<span class="text-3xl">📱</span>
+<div><p class="text-xs text-slate-400">WhatsApp</p><p class="font-semibold">Hubungi melalui WhatsApp</p></div>
+</a>
+
+<a id="contact-instagram" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-slate-800/70 mb-4 hover:bg-blue-950 transition">
+<span class="text-3xl">📸</span>
+<div><p class="text-xs text-slate-400">Instagram</p><p class="font-semibold">Kunjungi Instagram</p></div>
+</a>
+
+<a id="contact-email" href="mailto:emailkamu@example.com" class="flex items-center gap-4 p-4 rounded-xl bg-slate-800/70 hover:bg-blue-950 transition">
+<span class="text-3xl">✉️</span>
+<div><p class="text-xs text-slate-400">Email</p><p class="font-semibold">Kirim Email</p></div>
+</a>
+</div>
+
+<div class="glass rounded-3xl p-8 reveal">
+<h3 class="text-2xl font-bold mb-3">Mari Terhubung!</h3>
+<p class="text-slate-400 text-sm leading-relaxed mb-6">
+Saya terbuka untuk berdiskusi mengenai teknologi, website, game, dan ide kreatif lainnya.
+</p>
+
+<form id="contact-form" class="space-y-4">
+<input id="contact-name" type="text" required placeholder="Nama kamu" class="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+<input id="contact-subject" type="text" required placeholder="Subjek pesan" class="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+<textarea id="contact-message" rows="5" required placeholder="Tulis pesan kamu..." class="w-full p-4 rounded-xl bg-slate-950 border border-slate-700 text-sm"></textarea>
+<button type="submit" class="w-full p-4 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold transition">Kirim Pesan ↗</button>
+<p class="text-xs text-slate-500">Pesan akan disiapkan melalui aplikasi email setelah alamat email diatur.</p>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 border-t border-blue-500/20 py-9 text-center">
+<p class="font-bold text-lg">Ahmad<span class="text-blue-400">Lutfi</span></p>
+<p class="text-slate-500 text-xs mt-2">Web Developer & Game Creator</p>
+<div class="flex justify-center gap-5 text-sm text-slate-400 mt-5">
+<a href="#beranda" class="hover:text-blue-400">Beranda</a>
+<a href="#tentang" class="hover:text-blue-400">Tentang</a>
+<a href="#portofolio" class="hover:text-blue-400">Portofolio</a>
+<a href="#kontak" class="hover:text-blue-400">Kontak</a>
+</div>
+<p class="text-xs text-slate-600 mt-7">© 2026 Ahmad Lutfi. All Rights Reserved.</p>
+</footer>
+
+<!-- TOMBOL KEMBALI KE ATAS -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-500 shadow-xl text-xl">
+↑
+</button>
+
+<!-- MODAL TAMBAH PROYEK -->
+<div id="upload-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+<div class="glass rounded-2xl max-w-md w-full p-6 my-auto">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold">Tambah Proyek Baru</h3>
+<button onclick="closeUploadModal()" class="text-2xl text-slate-400 hover:text-white" aria-label="Tutup">&times;</button>
+</div>
+
+<form id="portfolio-form" class="space-y-4">
+<div>
+<label class="text-xs text-slate-300 block mb-2">Judul Proyek</label>
+<input id="project-title" required maxlength="80" placeholder="Nama proyek" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+</div>
+
+<div>
+<label class="text-xs text-slate-300 block mb-2">Kategori</label>
+<select id="project-category" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+<option value="web">Proyek Web</option>
+<option value="game">Proyek Game</option>
+</select>
+</div>
+
+<div>
+<label class="text-xs text-slate-300 block mb-2">Gambar Proyek</label>
+<input id="project-image" type="file" accept="image/jpeg,image/png,image/webp" required class="w-full text-xs p-2 rounded-xl bg-slate-950 border border-slate-700">
+<p class="text-xs text-slate-500 mt-1">JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
+</div>
+
+<div>
+<label class="text-xs text-slate-300 block mb-2">Deskripsi</label>
+<textarea id="project-desc" rows="3" maxlength="500" required placeholder="Ceritakan proyek ini..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm"></textarea>
+</div>
+
+<div>
+<label class="text-xs text-slate-300 block mb-2">Link Demo (opsional)</label>
+<input id="project-link" type="url" placeholder="https://..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+</div>
+
+<div class="flex gap-3 pt-2">
+<button type="button" onclick="closeUploadModal()" class="flex-1 py-3 rounded-xl bg-slate-800">Batal</button>
+<button type="submit" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold">Simpan</button>
+</div>
+<p id="upload-error" class="text-red-400 text-xs"></p>
+</form>
+</div>
+</div>
+
+<!-- MODAL PREVIEW -->
+<div id="preview-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4" onclick="closePreviewModal()">
+<div class="max-w-3xl w-full glass rounded-2xl overflow-hidden" onclick="event.stopPropagation()">
+<img id="preview-img" src="" alt="Preview proyek" class="w-full max-h-[60vh] object-contain bg-slate-950">
+<div class="p-6">
+<span id="preview-badge" class="text-xs text-blue-400 font-bold"></span>
+<h3 id="preview-title" class="text-2xl font-bold mt-2"></h3>
+<p id="preview-desc" class="text-sm text-slate-400 mt-3"></p>
+<div class="flex flex-wrap gap-3 mt-5">
+<a id="preview-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-2.5 rounded-xl bg-blue-600 font-bold text-sm">Lihat Demo ↗</a>
+<button onclick="closePreviewModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 text-sm">Tutup</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// =======================================
+// KONFIGURASI KONTAK - GANTI DATA DI SINI
+// =======================================
+const CONTACT = {
+ whatsapp: "62XXXXXXXXXXX",
+ instagram: "https://instagram.com/usernamekamu",
+ email: "emailkamu@example.com"
+};
+
+document.getElementById("contact-whatsapp").href = "https://wa.me/" + CONTACT.whatsapp;
+document.getElementById("contact-instagram").href = CONTACT.instagram;
+document.getElementById("contact-email").href = "mailto:" + CONTACT.email;
+
+// =======================================
+// NAVIGASI MOBILE
+// =======================================
+const menuBtn = document.getElementById("menu-btn");
+const mobileMenu = document.getElementById("mobile-menu");
+
+menuBtn.addEventListener("click", () => {
+  mobileMenu.classList.toggle("hidden");
+  menuBtn.textContent = mobileMenu.classList.contains("hidden") ? "☰" : "✕";
+});
+
+mobileMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileMenu.classList.add("hidden");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// =======================================
+// ANIMASI SCROLL
+// =======================================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// =======================================
+// TOMBOL KEMBALI KE ATAS
+// =======================================
+window.addEventListener("scroll", () => {
+  document.getElementById("back-top").classList.toggle("visible", window.scrollY > 400);
+});
+
+// =======================================
+// NAVBAR AKTIF
+// =======================================
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav-link");
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+      });
+    }
+  });
+}, {rootMargin:"-30% 0px -60% 0px"});
+
+sections.forEach(section => sectionObserver.observe(section));
+
+// =======================================
+// DATA PORTOFOLIO
+// =======================================
+const defaultProjects = [
+  {
+    id:"web-1",
+    title:"Website Biodata Pribadi",
+    category:"web",
+    desc:"Website biodata pribadi menggunakan HTML dan CSS dengan tampilan responsif.",
+    image:"web.jpeg",
+    link:""
+  },
+  {
+    id:"game-1",
+    title:"Arcade Adventure Game",
+    category:"game",
+    desc:"Game interaktif menggunakan Scratch dengan karakter, sprite, skor, dan efek suara.",
+    image:"game.jpeg",
+    link:""
+  }
+];
+
+let portfolioItems = defaultProjects;
+let currentFilter = "all";
+
+// Muat karya tambahan dari browser
+try {
+  const saved = JSON.parse(localStorage.getItem("lutfiPortfolio") || "[]");
+  if(Array.isArray(saved)) portfolioItems = [...saved, ...defaultProjects];
+} catch(error) {
+  console.warn("Data portofolio tidak dapat dibaca.",error);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+// =======================================
+// TAMPILKAN KARYA
+// =======================================
+function renderPortfolio() {
+  const grid = document.getElementById("portfolio-grid");
+  grid.innerHTML = "";
+
+  const filtered = portfolioItems.filter(item =>
+    currentFilter === "all" || item.category === currentFilter
+  );
+
+  if(filtered.length === 0) {
+    grid.innerHTML = '<p class="text-slate-400 text-center col-span-full py-10">Belum ada proyek dalam kategori ini.</p>';
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "project-card glass rounded-2xl overflow-hidden";
+
+    const image = escapeHTML(item.image);
+    const title = escapeHTML(item.title);
+    const desc = escapeHTML(item.desc);
+    const badge = item.category === "web" ? "🌐 PROYEK WEB" : "🎮 PROYEK GAME";
+
+    card.innerHTML = `
+      <div class="relative h-56 bg-slate-800 overflow-hidden">
+        <img src="${image}" alt="${title}" class="w-full h-full object-cover" loading="lazy"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x500/0f172a/60a5fa?text=Project+Image'">
+        <span class="absolute top-4 left-4 px-3 py-2 rounded-full bg-blue-950/90 text-blue-300 text-xs font-bold">${badge}</span>
+      </div>
+      <div class="p-6">
+        <h3 class="text-lg font-bold">${title}</h3>
+        <p class="text-slate-400 text-sm mt-3 leading-relaxed">${desc}</p>
+        <div class="flex gap-3 mt-5">
+          <button class="preview-btn flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold">Detail Proyek</button>
+          ${item.link ? '<a href="'+escapeHTML(item.link)+'" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-slate-800 text-sm">Demo ↗</a>' : ''}
+          ${item.custom ? '<button class="delete-btn py-3 px-4 rounded-xl bg-red-950 text-red-300 text-sm">Hapus</button>' : ''}
+        </div>
+      </div>`;
+
+    card.querySelector(".preview-btn").addEventListener("click", () => openPreviewModal(item));
+
+    const deleteBtn = card.querySelector(".delete-btn");
+    if(deleteBtn) {
+      deleteBtn.addEventListener("click", () => {
+        if(confirm("Yakin ingin menghapus proyek ini?")) {
+          portfolioItems = portfolioItems.filter(project => project.id !== item.id);
+          saveCustomProjects();
+          renderPortfolio();
+        }
+      });
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+// =======================================
+// FILTER KATEGORI
+// =======================================
+function filterPortfolio(category) {
+  currentFilter = category;
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.remove("bg-blue-600","text-white");
+    btn.classList.add("bg-slate-800","text-slate-300");
+  });
+
+  const active = document.getElementById("btn-" + category);
+  active.classList.add("bg-blue-600","text-white");
+  active.classList.remove("bg-slate-800","text-slate-300");
+
+  renderPortfolio();
+}
+
+// =======================================
+// SIMPAN KARYA KE BROWSER
+// =======================================
+function saveCustomProjects() {
+  const customProjects = portfolioItems.filter(item => item.custom);
+  try {
+    localStorage.setItem("lutfiPortfolio",JSON.stringify(customProjects));
+  } catch(error) {
+    alert("Penyimpanan browser penuh. Coba gunakan gambar yang lebih kecil.");
+  }
+}
+
+// =======================================
+// MODAL UPLOAD
+// =======================================
+function openUploadModal() {
+  const modal = document.getElementById("upload-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeUploadModal() {
+  const modal = document.getElementById("upload-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  document.getElementById("upload-error").textContent = "";
+}
+
+document.getElementById("portfolio-form").addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  const title = document.getElementById("project-title").value.trim();
+  const category = document.getElementById("project-category").value;
+  const desc = document.getElementById("project-desc").value.trim();
+  const link = document.getElementById("project-link").value.trim();
+  const file = document.getElementById("project-image").files[0];
+  const error = document.getElementById("upload-error");
+
+  error.textContent = "";
+
+  if(!file || !file.type.startsWith("image/")) {
+    error.textContent = "Pilih file gambar yang valid.";
+    return;
+  }
+
+  if(file.size > 2 * 1024 * 1024) {
+    error.textContent = "Ukuran gambar maksimal 2 MB.";
+    return;
+  }
+
+  if(link) {
+    try {
+      const parsed = new URL(link);
+      if(!["http:","https:"].includes(parsed.protocol)) throw new Error();
+    } catch(e) {
+      error.textContent = "Masukkan link demo yang valid.";
+      return;
+    }
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const project = {
+      id:"project-" + Date.now(),
+      title,category,desc,
+      image:e.target.result,
+      link,
+      custom:true
+    };
+
+    portfolioItems.unshift(project);
+
+    try {
+      saveCustomProjects();
+      localStorage.setItem("lutfiPortfolio",JSON.stringify(portfolioItems.filter(item => item.custom)));
+      renderPortfolio();
+      filterPortfolio("all");
+      closeUploadModal();
+      document.getElementById("portfolio-form").reset();
+      alert("Proyek berhasil ditambahkan!");
+    } catch(err) {
+      portfolioItems = portfolioItems.filter(item => item.id !== project.id);
+      error.textContent = "Penyimpanan browser penuh. Coba gambar yang lebih kecil.";
+    }
+  };
+
+  reader.onerror = function() {
+    error.textContent = "Gagal membaca file gambar.";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// =======================================
+// MODAL DETAIL PROYEK
+// =======================================
+function openPreviewModal(item) {
+  document.getElementById("preview-img").src = item.image;
+  document.getElementById("preview-title").textContent = item.title;
+  document.getElementById("preview-desc").textContent = item.desc;
+  document.getElementById("preview-badge").textContent = item.category === "web" ? "🌐 PROYEK WEB" : "🎮 PROYEK GAME";
+
+  const link = document.getElementById("preview-link");
+  if(item.link) {
+    link.href = item.link;
+    link.classList.remove("hidden");
+  } else {
+    link.classList.add("hidden");
+  }
+
+  const modal = document.getElementById("preview-modal");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closePreviewModal() {
+  const modal = document.getElementById("preview-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+// =======================================
+// FORM KONTAK
+// =======================================
+document.getElementById("contact-form").addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("contact-name").value.trim();
+  const subject = document.getElementById("contact-subject").value.trim();
+  const message = document.getElementById("contact-message").value.trim();
+
+  const body = "Nama: " + name + "\n\n" + message;
+  const url = "mailto:" + CONTACT.email +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  window.location.href = url;
+});
+
+// TAMPILKAN PROYEK PERTAMA KALI
+renderPortfolio();
+</script>
+
+</body>
+</html>
